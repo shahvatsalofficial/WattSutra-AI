@@ -112,7 +112,7 @@ flowchart TD
 
 ## CI
 
-`.github/workflows/ci.yml`: Ubuntu Node 22/24, Windows Node 22/24, macOS Node 24. Steps: tests, doctor, demo, audit (artifact upload), docs check, skills check, `npm pack --dry-run`. `release.yml` publishes on a `v*.*.*` tag with npm provenance.
+`.github/workflows/ci.yml`: Ubuntu Node 22/24, Windows Node 22/24, macOS Node 24. Steps: tests, doctor, demo, audit (artifact upload), docs check, skills check, `npm pack --dry-run`. `release.yml` publishes on a `v*.*.*` tag with npm provenance, only if the tag matches `package.json` and the version is not already on npm. Further workflows: `quality.yml` (workflow lint, coverage floors of 95% lines, 70% branches, 95% functions, packed-package smoke test), `codeql.yml`, `secret-scan.yml`, `dependency-review.yml`, `scorecard.yml`. All Actions are pinned to commit SHAs.
 
 ## Extension points (planned)
 

@@ -19,7 +19,7 @@ Benchmark results, environment inventory (CPU model, OS release, memory), assump
 | Script injection in HTML report | Escaping on every field, CSP meta, no scripts | audit A12 |
 | Server abuse | Loopback only, GET only, bearer token (timing-safe), JSON-only fixed pattern, size cap | `server read-only, authenticated, constrained` |
 | Secret leakage in the package | Audit regex scan for GitHub, npm, AWS, OpenAI-style keys and private keys | audit A15 |
-| Supply chain | Zero runtime dependencies; Actions pinned to major versions; npm provenance on release | `npm ls --all` |
+| Supply chain | Zero runtime dependencies; Actions pinned to commit SHAs; CodeQL, gitleaks, dependency review, Scorecard; npm provenance on release | `npm ls --all` |
 | Timing side channels | Not in scope; benchmark is local | n/a |
 
 ### Known gaps (honest)
@@ -27,12 +27,25 @@ Benchmark results, environment inventory (CPU model, OS release, memory), assump
 - A forger who rebuilds samples and hash is not detected. No signatures yet.
 - Server uses one shared token and no rate limit. Do not expose it beyond localhost.
 - Symlink checks are `lstat`-then-read; a local attacker with write access to the directory can race it.
-- GitHub Actions are pinned by major tag, not by commit SHA.
 - No sandbox exists because no arbitrary code runner exists. Do not add one without the design in the [threat model](../../docs/THREAT_MODEL.md).
 - Skills are text instructions; a host model may misread them. Humans must review production-affecting advice.
 
 ### Vulnerability reporting
 Private GitHub advisory: <https://github.com/shahvatsalofficial/WattSutra-AI/security/advisories/new>. Best effort, no SLA.
+
+### Automated checks
+
+| Workflow | What it checks | When |
+| --- | --- | --- |
+| CI | Tests, audit, docs and skills freshness on Ubuntu, Windows, macOS | push, pull request |
+| Quality | Workflow lint, syntax, coverage floors, generated files, packed-package install | push, pull request |
+| CodeQL | Static security analysis of JavaScript and workflows | push, pull request, weekly |
+| Secret scan | gitleaks over full history | push, pull request, weekly |
+| Dependency review | Blocks a vulnerable new dependency | pull request |
+| OpenSSF Scorecard | Supply-chain posture score | push to main, weekly |
+| Dependabot | Updates pinned Actions | weekly |
+
+Actions are pinned to full commit SHAs. Checkouts do not keep credentials. A passing check lowers risk; it does not prove the absence of defects.
 
 ## Privacy
 
