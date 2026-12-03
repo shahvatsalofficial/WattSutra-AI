@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **Added** workflows: CodeQL, gitleaks secret scan, dependency review, OpenSSF Scorecard, and a Quality workflow (actionlint, syntax check, coverage floors, generated-file freshness, packed-package smoke test).
+- **Changed** every GitHub Action is pinned to a commit SHA; checkouts do not persist credentials; jobs have timeouts and least-privilege permissions.
+- **Changed** the release workflow checks that the tag matches `package.json` and skips publishing a version that is already on npm.
+
 ## 0.2.1 — 2026-11-16
 - **Changed** minimum Node.js is now 22 (Node 20 is end-of-life). CI matrix: Ubuntu, Windows Node 22/24, macOS Node 24.
 - **Changed** GitHub Actions bumped to `checkout`, `setup-node`, `upload-artifact` v7; Dependabot added for Actions.

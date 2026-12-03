@@ -13,6 +13,20 @@ Do not open a public issue. Use GitHub private vulnerability reporting: <https:/
 - **Integrity, not authenticity.** SHA-256 hashes detect edits. A forger who recomputes samples and hash is not detected. Signing (Sigstore) is roadmap.
 - **Reports contain environment details** (CPU model, OS release, core count, memory). Review before publishing.
 
+## Automated checks
+
+| Workflow | What it checks | When |
+| --- | --- | --- |
+| CI | Tests, audit, docs and skills freshness on Ubuntu, Windows, macOS | push, pull request |
+| Quality | Workflow lint, syntax, coverage floors, generated files, packed-package install | push, pull request |
+| CodeQL | Static security analysis of JavaScript and workflows | push, pull request, weekly |
+| Secret scan | gitleaks over full history | push, pull request, weekly |
+| Dependency review | Blocks a vulnerable new dependency | pull request |
+| OpenSSF Scorecard | Supply-chain posture score | push to main, weekly |
+| Dependabot | Updates pinned Actions | weekly |
+
+Actions are pinned to full commit SHAs. Checkouts do not keep credentials. A passing check lowers risk; it does not prove the absence of defects.
+
 ## Threat model
 
 See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Open items before any hosted or multi-tenant use: sandboxed execution of user workloads, quotas, RBAC, signed requests, audit logs, key lifecycle.

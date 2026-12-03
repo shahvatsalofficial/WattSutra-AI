@@ -3,6 +3,10 @@
 > **Measure what runs. Model what you know. Never invent savings.**
 
 [![CI](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/codeql.yml)
+[![Quality](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/quality.yml)
+[![Secret scan](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/shahvatsalofficial/WattSutra-AI/actions/workflows/secret-scan.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/WattSutra-AI/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/WattSutra-AI)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node >=22](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 ![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-success)
