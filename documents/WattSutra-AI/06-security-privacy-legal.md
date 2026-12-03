@@ -12,7 +12,7 @@ Benchmark results, environment inventory (CPU model, OS release, memory), assump
 | Threat | Control | Test |
 | --- | --- | --- |
 | Malicious manifest runs code | Fixed allowlist: one workload, two variants; bounded `n`, `samples`, `warmups`; no spawn, no `eval` | `reject unknown workload`, `CLI disallows arbitrary executable payload` |
-| Path traversal / symlink swap on input | `lstat`, regular file only, 4 MiB cap | `safe JSON read rejects symlink` |
+| Path traversal / symlink swap on input | open, then check and read the same descriptor; regular file only, 4 MiB cap | `safe JSON read rejects symlink` |
 | Doctored report | SHA-256 + recomputed statistics + refusal of energy/carbon/cost values | audit A02 to A04 |
 | Skill install overwrites user edits | Pre-flight plan, refuses edited file | `install refuses overwrite`, audit A16 |
 | Install into symlinked dir | Every path component checked | `install refuses symlink target` |
@@ -26,7 +26,7 @@ Benchmark results, environment inventory (CPU model, OS release, memory), assump
 
 - A forger who rebuilds samples and hash is not detected. No signatures yet.
 - Server uses one shared token and no rate limit. Do not expose it beyond localhost.
-- Symlink checks are `lstat`-then-read; a local attacker with write access to the directory can race it.
+- Parent directories are not pinned: an attacker who can rewrite a parent directory can still redirect a path before it is opened.
 - No sandbox exists because no arbitrary code runner exists. Do not add one without the design in the [threat model](../../docs/THREAT_MODEL.md).
 - Skills are text instructions; a host model may misread them. Humans must review production-affecting advice.
 

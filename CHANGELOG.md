@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Fixed** CodeQL findings: file reads now check and read the same open descriptor (CLI input and local server); the docs builder no longer strips HTML; the version-sync test escapes dots correctly.
 - **Added** workflows: CodeQL, gitleaks secret scan, dependency review, OpenSSF Scorecard, and a Quality workflow (actionlint, syntax check, coverage floors, generated-file freshness, packed-package smoke test).
 - **Changed** every GitHub Action is pinned to a commit SHA; checkouts do not persist credentials; jobs have timeouts and least-privilege permissions.
 - **Changed** the release workflow checks that the tag matches `package.json` and skips publishing a version that is already on npm.
