@@ -195,6 +195,10 @@ test('version is identical in package.json, engine, plugin manifest and CITATION
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
   assert.equal(VERSION, pkg);
   assert.equal(JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8')).version, pkg);
-  assert.match(readFileSync(join(root, 'CITATION.cff'), 'utf8'), new RegExp(`^version: ${pkg.replaceAll('.', '\.')}$`, 'm'));
-  assert.match(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## ${pkg.replaceAll('.', '\.')} `, 'm'));
+  const literal = pkg.replaceAll('.', '\\.');
+  assert.match(readFileSync(join(root, 'CITATION.cff'), 'utf8'), new RegExp(`^version: ${literal}$`, 'm'));
+  assert.match(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`^## ${literal} `, 'm'));
 });
+
+test('safe JSON read refuses a directory', () => assert.throws(() => safeReadJson(root), /regular file/));
+test('safe JSON read refuses a file over the size limit', () => assert.throws(() => safeReadJson(join(root, 'package.json'), 10), /regular file/));

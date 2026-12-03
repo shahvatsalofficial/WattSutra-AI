@@ -73,7 +73,9 @@ function inline(s) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return s.replace(/\u0000(\d+)\u0000/g, (m, i) => `<code>${esc(codes[i])}</code>`);
 }
-const sev = c => { const m = { verified: 'ok', PASS: 'ok', refused: 'ok', failed: 'bad', FAIL: 'bad', REVIEW_REQUIRED: 'warn', 'not-run': 'warn', NOT_RUN: 'warn' }; const k = c.replace(/<[^>]+>/g, '').replace(/\*/g, ''); return m[k] ? `<span class="sev ${m[k]}">${k}</span>` : c; };
+// Matches the raw Markdown cell against a fixed word list, so no HTML ever needs to be stripped.
+const SEVERITY = { verified: 'ok', PASS: 'ok', refused: 'ok', failed: 'bad', FAIL: 'bad', REVIEW_REQUIRED: 'warn', 'not-run': 'warn', NOT_RUN: 'warn' };
+const sev = cell => { const k = cell.replace(/[`*]/g, ''); return Object.hasOwn(SEVERITY, k) ? `<span class="sev ${SEVERITY[k]}">${k}</span>` : inline(cell); };
 export function render(md) {
   const lines = md.split('\n'), out = [], toc = [];
   let i = 0, h1 = false;
@@ -99,7 +101,7 @@ export function render(md) {
     if (l.startsWith('|') && /^\|[\s:|-]+\|$/.test(lines[i + 1] ?? '')) {
       const rows = []; while (i < lines.length && lines[i].startsWith('|')) rows.push(lines[i++]);
       const cells = r => r.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
-      out.push(`<div class="tw"><table><thead><tr>${cells(rows[0]).map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(2).map(r => `<tr>${cells(r).map(c => `<td${/^[A-Z0-9-]{2,12}$/.test(c) ? ' class="id"' : ''}>${sev(inline(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="tw"><table><thead><tr>${cells(rows[0]).map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(2).map(r => `<tr>${cells(r).map(c => `<td${/^[A-Z0-9-]{2,12}$/.test(c) ? ' class="id"' : ''}>${sev(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     const li = l.match(/^([-*]|\d+\.) /);

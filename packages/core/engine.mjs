@@ -1,7 +1,7 @@
 // WattSutra AI core engine. Pure Node.js standard library, no network, no child processes.
 // Evidence taxonomy: measured | imported-meter-observation | modeled | inferred | not-run | missing | unsupported.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, lstatSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, lstatSync, openSync, fstatSync, closeSync, constants } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import os from 'node:os';
 
@@ -259,13 +259,25 @@ export function estimate(run, assumptions) {
   return out;
 }
 
+// Opens first, then checks and reads the same descriptor, so the file cannot be swapped between check and read.
+// O_NOFOLLOW and O_NONBLOCK do not exist on Windows; there the inode comparison with lstat refuses symlinks.
+export function readRegularFile(file, limit) {
+  const refuse = () => Error('Input must be a regular file within size limit');
+  let fd;
+  try { fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)); }
+  catch (e) { if (['ELOOP', 'EISDIR', 'EMLINK'].includes(e.code)) throw refuse(); throw e; }
+  try {
+    const st = fstatSync(fd, { bigint: true }), link = lstatSync(file, { bigint: true });
+    if (!st.isFile() || link.isSymbolicLink() || link.ino !== st.ino || st.size > BigInt(limit)) throw refuse();
+    return readFileSync(fd, 'utf8');
+  } finally { closeSync(fd); }
+}
+
 export function safeReadJson(path, limit = 4 * 1024 * 1024) {
   if (!path) throw Error('Input file path required');
-  const file = resolve(path);
-  let st;
-  try { st = lstatSync(file); } catch (e) { if (e.code === 'ENOENT') throw Error('File not found: ' + path); throw e; }
-  if (!st.isFile() || st.isSymbolicLink() || st.size > limit) throw Error('Input must be a regular file within size limit');
-  try { return JSON.parse(readFileSync(file, 'utf8')); } catch { throw Error('Input is not valid JSON: ' + path); }
+  let text;
+  try { text = readRegularFile(resolve(path), limit); } catch (e) { if (e.code === 'ENOENT') throw Error('File not found: ' + path); throw e; }
+  try { return JSON.parse(text); } catch { throw Error('Input is not valid JSON: ' + path); }
 }
 export function writeJson(path, body) {
   const p = resolve(path); mkdirSync(dirname(p), { recursive: true });
