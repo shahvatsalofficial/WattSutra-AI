@@ -264,7 +264,8 @@ export function estimate(run, assumptions) {
 export function readRegularFile(file, limit) {
   const refuse = () => Error('Input must be a regular file within size limit');
   let fd;
-  try { fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)); }
+  // Read-only open never creates a file; the owner-only mode states that to readers and static analysis.
+  try { fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0), 0o600); }
   catch (e) { if (['ELOOP', 'EISDIR', 'EMLINK'].includes(e.code)) throw refuse(); throw e; }
   try {
     const st = fstatSync(fd, { bigint: true }), link = lstatSync(file, { bigint: true });
