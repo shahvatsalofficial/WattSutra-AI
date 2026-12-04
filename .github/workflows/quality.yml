@@ -66,13 +66,57 @@ jobs:
           node-version: '24'
       - name: Contents are intended and there are no dependencies
         run: node scripts/check-package.mjs
-      - name: Install the tarball in an empty folder and run it
+      - name: Pack into an empty folder
         shell: bash
         run: |
           npm pack --silent --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/smoke"
           cd "$RUNNER_TEMP/smoke"
           npm init -y > /dev/null
-          npm install --silent --no-audit --no-fund "$RUNNER_TEMP"/wattsutra-*.tgz
+      # Installs the tarball built one step earlier, on purpose. The ignore must be a YAML comment, so this is a one-line run.
+      - name: Install the packed tarball
+        shell: bash
+        working-directory: ${{ runner.temp }}/smoke
+        run: npm install --silent --no-audit --no-fund "$RUNNER_TEMP"/wattsutra-*.tgz # zizmor: ignore[adhoc-packages]
+      - name: Run the installed command
+        shell: bash
+        working-directory: ${{ runner.temp }}/smoke
+        run: |
           npx --no-install wattsutra --version
           npx --no-install wattsutra audit --out audit-out
+  fuzz:
+    name: fuzz trust boundaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: node scripts/fuzz.mjs 3000
+  links:
+    name: documentation links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: node scripts/check-links.mjs
+  workflow-security:
+    name: workflow security (zizmor)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Audit the workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pipx run zizmor==1.33.1 .github

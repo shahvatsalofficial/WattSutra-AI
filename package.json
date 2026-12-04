@@ -10,6 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=tests/** --test-coverage-lines=95 --test-coverage-branches=70 --test-coverage-functions=95 tests/*.test.mjs",
     "check:package": "node scripts/check-package.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
     "doctor": "node packages/cli/index.mjs doctor",
     "demo": "node scripts/demo.mjs",
     "docs:scenarios": "node documents/site/scenarios.mjs",

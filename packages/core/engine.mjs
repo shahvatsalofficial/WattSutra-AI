@@ -226,7 +226,7 @@ export function estimate(run, assumptions) {
   };
   const { averagePowerW, measuredEnergyKWh, energySource, carbonIntensityGPerKWh, ratePerJob, currency, embodiedGCO2e, workUnits } = assumptions;
   if (measuredEnergyKWh !== undefined && averagePowerW !== undefined) throw Error('Supply either measuredEnergyKWh or averagePowerW, not both');
-  if (currency !== undefined && !/^[A-Z]{3}$/.test(currency)) throw Error('3-letter currency required with cost rate');
+  if (currency !== undefined && (typeof currency !== 'string' || !/^[A-Z]{3}$/.test(currency))) throw Error('3-letter currency required with cost rate');
   let energy = null;
   if (measuredEnergyKWh !== undefined) {
     checkNumber(measuredEnergyKWh, 'meter energy kWh');

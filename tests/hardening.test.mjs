@@ -92,6 +92,7 @@ test('compare: bootstrap interval is deterministic for the same inputs', () => a
 test('estimate rejects unknown fields', () => assert.throws(() => estimate(a, { watts: 3 }), /Unknown assumption/));
 test('estimate rejects both meter and modeled power', () => assert.throws(() => estimate(a, { averagePowerW: 5, measuredEnergyKWh: 1, energySource: 'external wall meter' }), /not both/));
 test('estimate rejects bad currency even without a rate', () => assert.throws(() => estimate(a, { currency: 'usd' }), /currency/));
+test('estimate rejects a currency that is not a string', () => assert.throws(() => estimate(a, { ratePerJob: 1, currency: ['USD'] }), /currency/));
 test('estimate rejects non-object assumptions', () => assert.throws(() => estimate(a, [1])));
 
 test('html report escapes injected fields and carries CSP', () => {
