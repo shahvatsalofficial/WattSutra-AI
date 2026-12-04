@@ -66,14 +66,22 @@ jobs:
           node-version: '24'
       - name: Contents are intended and there are no dependencies
         run: node scripts/check-package.mjs
-      - name: Install the tarball in an empty folder and run it
+      - name: Pack into an empty folder
         shell: bash
         run: |
           npm pack --silent --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/smoke"
           cd "$RUNNER_TEMP/smoke"
           npm init -y > /dev/null
-          npm install --silent --no-audit --no-fund "$RUNNER_TEMP"/wattsutra-*.tgz # zizmor: ignore[adhoc-packages] installs the tarball just built, on purpose
+      # Installs the tarball built one step earlier, on purpose. The ignore must be a YAML comment, so this is a one-line run.
+      - name: Install the packed tarball
+        shell: bash
+        working-directory: ${{ runner.temp }}/smoke
+        run: npm install --silent --no-audit --no-fund "$RUNNER_TEMP"/wattsutra-*.tgz # zizmor: ignore[adhoc-packages]
+      - name: Run the installed command
+        shell: bash
+        working-directory: ${{ runner.temp }}/smoke
+        run: |
           npx --no-install wattsutra --version
           npx --no-install wattsutra audit --out audit-out
   fuzz:
