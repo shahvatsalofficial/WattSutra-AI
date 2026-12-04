@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 — 2026-12-05
 - **Fixed** the estimator accepted a currency written as a list such as `["USD"]`. Found by the new fuzzer.
 - **Added** seeded fuzzing of manifests, run files and assumption files (pull requests, plus a weekly run with new seeds), a documentation link check, a zizmor workflow audit, and release evidence (SBOM and build provenance attestation).
 - **Changed** `main` is a protected branch: changes go through pull requests with required checks.

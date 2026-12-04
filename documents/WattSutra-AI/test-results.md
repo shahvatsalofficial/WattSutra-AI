@@ -4,9 +4,9 @@ Command: `node --test tests/*.test.mjs`
 
 | Total | Pass | Fail | Skipped | Exit code |
 | --- | --- | --- | --- | --- |
-| 96 | 94 | 0 | 2 | 0 |
+| 99 | 97 | 0 | 2 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `f4e55e2`.
+Environment: Node v24.15.0, win32/x64, commit `61b3fd8`.
 
 Skips: Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
 
@@ -89,6 +89,7 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — estimate rejects unknown fields
 - PASS — estimate rejects both meter and modeled power
 - PASS — estimate rejects bad currency even without a rate
+- PASS — estimate rejects a currency that is not a string
 - PASS — estimate rejects non-object assumptions
 - PASS — html report escapes injected fields and carries CSP
 - PASS — safeReadJson gives readable errors
@@ -107,6 +108,8 @@ Regenerate with `npm run test:report`. This file is machine-written from the rea
 - PASS — cli install --dry-run leaves the target empty
 - PASS — shipped example reports verify
 - PASS — version is identical in package.json, engine, plugin manifest and CITATION.cff
+- PASS — safe JSON read refuses a directory
+- PASS — safe JSON read refuses a file over the size limit
 - PASS — server rejects missing token
 - PASS — server refuses invalid port
 - PASS — server read-only, authenticated, constrained

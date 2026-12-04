@@ -55,21 +55,21 @@ Source: [`evidence/samples/audit.json`](evidence/samples/audit.json). Totals: **
 
 | Item | Value |
 | --- | --- |
-| Baseline `trial`, n=20000, 12 samples | mean 1.185 ms |
-| Candidate `sieve`, n=20000, 12 samples | mean 0.254 ms |
-| Ratio of means (baseline / candidate) | 4.66x |
-| 95% bootstrap interval of the median ratio | 3.46 to 5.34 |
-| Baseline coefficient of variation | 42.6% |
+| Baseline `trial`, n=20000, 12 samples | mean 1.925 ms |
+| Candidate `sieve`, n=20000, 12 samples | mean 0.351 ms |
+| Ratio of means (baseline / candidate) | 5.49x |
+| 95% bootstrap interval of the median ratio | 4.48 to 7.75 |
+| Baseline coefficient of variation | 16.3% |
 | Latency gate | PASS |
 | Energy, carbon, cost gates | NOT_RUN |
 
-Reading this honestly: the interval is still wide because only 12 sub-millisecond samples were taken on a shared laptop; the 42.6% coefficient of variation shows how noisy that is (an earlier run of the same command gave 7%). This is exactly why the gate uses an interval and not a single ratio. The result supports "sieve is clearly faster than trial division for this n on this machine". It supports **nothing** about energy.
+Reading this honestly: the interval is still wide because only 12 sub-millisecond samples were taken on a shared laptop; the 16.3% coefficient of variation shows how noisy that is (other runs of the same command gave between 7% and 43%). This is exactly why the gate uses an interval and not a single ratio. The result supports "sieve is clearly faster than trial division for this n on this machine". It supports **nothing** about energy.
 
 <!-- fig:samples -->
 
 ### Modeled estimate in the same run
 
-With the fabricated fixture inputs (65 W, 380 gCO2e/kWh, 0.002 USD/job) the tool printed energy 4.58e-9 kWh, 1.74e-6 gCO2e, cost 0.002 USD/job, each labelled `modeled`. These illustrate formatting only; they are not measurements.
+With the fabricated fixture inputs (65 W, 380 gCO2e/kWh, 0.002 USD/job) the tool printed energy 6.34e-9 kWh, 2.41e-6 gCO2e, cost 0.002 USD/job, each labelled `modeled`. These illustrate formatting only; they are not measurements.
 
 ## Test evidence
 
@@ -101,6 +101,8 @@ With the fabricated fixture inputs (65 W, 380 gCO2e/kWh, 0.002 USD/job) the tool
 | Skills were 20 near-identical templates | medium | fixed: role-specific, necessity-tagged |
 | HTML report was a `<pre>` dump | low | fixed: accessible report with CSP |
 | `doctor` said "not probed" | low | fixed: passive probe |
+| Estimator accepted a currency written as a list, found by fuzzing | low | fixed in 0.2.2 |
+| File check and read could be raced, found by CodeQL | medium | fixed in 0.2.2: same descriptor |
 | No energy sensor support | info | open, roadmap |
 | No signing | medium | open, roadmap |
 | Server single shared token | low | open, localhost only |
