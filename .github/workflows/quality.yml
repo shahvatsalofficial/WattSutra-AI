@@ -73,7 +73,7 @@ jobs:
           mkdir "$RUNNER_TEMP/smoke"
           cd "$RUNNER_TEMP/smoke"
           npm init -y > /dev/null
-          npm install --silent --no-audit --no-fund "$RUNNER_TEMP"/wattsutra-*.tgz
+          npm install --silent --no-audit --no-fund "$RUNNER_TEMP"/wattsutra-*.tgz # zizmor: ignore[adhoc-packages] installs the tarball just built, on purpose
           npx --no-install wattsutra --version
           npx --no-install wattsutra audit --out audit-out
   fuzz:
@@ -111,5 +111,4 @@ jobs:
       - name: Audit the workflows
         env:
           GH_TOKEN: ${{ github.token }}
-        # The version is exact; this repository has no Python manifest to lock it in.
-        run: pipx run zizmor==1.33.1 .github # zizmor: ignore[adhoc-packages]
+        run: pipx run zizmor==1.33.1 .github
