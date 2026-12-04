@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Fixed** the estimator accepted a currency written as a list such as `["USD"]`. Found by the new fuzzer.
+- **Added** seeded fuzzing of manifests, run files and assumption files (pull requests, plus a weekly run with new seeds), a documentation link check, a zizmor workflow audit, and release evidence (SBOM and build provenance attestation).
+- **Changed** `main` is a protected branch: changes go through pull requests with required checks.
 - **Fixed** CodeQL findings: file reads now check and read the same open descriptor (CLI input and local server); the docs builder no longer strips HTML; the version-sync test escapes dots correctly.
 - **Added** workflows: CodeQL, gitleaks secret scan, dependency review, OpenSSF Scorecard, and a Quality workflow (actionlint, syntax check, coverage floors, generated-file freshness, packed-package smoke test).
 - **Changed** every GitHub Action is pinned to a commit SHA; checkouts do not persist credentials; jobs have timeouts and least-privilege permissions.

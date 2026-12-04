@@ -43,9 +43,12 @@ Private GitHub advisory: <https://github.com/shahvatsalofficial/WattSutra-AI/sec
 | Secret scan | gitleaks over full history | push, pull request, weekly |
 | Dependency review | Blocks a vulnerable new dependency | pull request |
 | OpenSSF Scorecard | Supply-chain posture score | push to main, weekly |
+| Fuzzing | Hostile manifests, run files and assumptions are refused cleanly | pull request, weekly |
+| Links and workflow audit | Broken documentation links; unsafe workflow patterns (zizmor) | push, pull request |
+| Release evidence | Software bill of materials and build provenance attestation | release |
 | Dependabot | Updates pinned Actions | weekly |
 
-Actions are pinned to full commit SHAs. Checkouts do not keep credentials. A passing check lowers risk; it does not prove the absence of defects.
+`main` is protected: changes arrive by pull request, required checks must pass, and force pushes and deletion are blocked. Actions are pinned to full commit SHAs. Checkouts do not keep credentials. A passing check lowers risk; it does not prove the absence of defects.
 
 ## Privacy
 
