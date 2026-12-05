@@ -52,4 +52,5 @@ jobs:
       # Uses npm Trusted Publishing (OIDC); no NPM_TOKEN secret is stored.
       - name: Publish with provenance
         if: steps.registry.outputs.published == 'false'
-        run: npm publish --access public --provenance
+        # verbose prints why a trusted-publishing token exchange is refused; npm redacts credentials in its logs.
+        run: npm publish --access public --provenance --loglevel verbose

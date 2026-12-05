@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- **Changed** the packed-package smoke test unpacks the tarball and runs it instead of installing it, so no package is installed outside a lockfile.
+- **Changed** the publish step logs verbosely to show why npm refuses a trusted-publishing release.
+
 ## 0.2.2 — 2026-12-05
 - **Fixed** the estimator accepted a currency written as a list such as `["USD"]`. Found by the new fuzzer.
 - **Added** seeded fuzzing of manifests, run files and assumption files (pull requests, plus a weekly run with new seeds), a documentation link check, a zizmor workflow audit, and release evidence (SBOM and build provenance attestation).
