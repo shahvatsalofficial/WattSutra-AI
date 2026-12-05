@@ -1,7 +1,7 @@
 {
   "schema": "wattsutra.run.v1",
   "product": "WattSutra AI",
-  "toolVersion": "0.2.1",
+  "toolVersion": "0.2.2",
   "workloadId": "prime-sum",
   "manifestHash": "3cc0369461be659d1b8728d549ffe6ac74ef433597eb13457d0339211e297ecf",
   "workload": {
@@ -35,61 +35,61 @@
     "wallMs": {
       "kind": "measured",
       "n": 5,
-      "min": 0.9762,
-      "max": 1.2801,
-      "mean": 1.09772,
-      "median": 1.0427,
-      "p95": 1.26318,
-      "stddev": 0.13356160376395607,
+      "min": 2.4756,
+      "max": 4.9427,
+      "mean": 3.5302599999999997,
+      "median": 3.3541,
+      "p95": 4.76272,
+      "stddev": 0.9852515125591029,
       "stddevKind": "sample (n-1)",
-      "cv": 0.12167183231056741,
+      "cv": 0.27908752119081964,
       "unit": "ms",
       "samples": [
-        1.2801,
-        1.1955,
-        0.9762,
-        0.9941,
-        1.0427
+        4.9427,
+        2.4756,
+        2.8361,
+        3.3541,
+        4.0428
       ]
     },
     "cpuMs": {
       "kind": "measured",
       "n": 5,
       "min": 0,
-      "max": 0,
-      "mean": 0,
+      "max": 32,
+      "mean": 9.6,
       "median": 0,
-      "p95": 0,
-      "stddev": 0,
+      "p95": 28.799999999999997,
+      "stddev": 14.310835055998654,
       "stddevKind": "sample (n-1)",
-      "cv": null,
+      "cv": 1.4907119849998598,
       "unit": "ms",
       "samples": [
+        32,
         0,
         0,
         0,
-        0,
-        0
+        16
       ]
     },
     "rssBytes": {
       "kind": "measured",
       "n": 5,
-      "min": 65224704,
-      "max": 65224704,
-      "mean": 65224704,
-      "median": 65224704,
-      "p95": 65224704,
-      "stddev": 0,
+      "min": 60497920,
+      "max": 60559360,
+      "mean": 60524134.4,
+      "median": 60522496,
+      "p95": 60555264,
+      "stddev": 25677.706065768416,
       "stddevKind": "sample (n-1)",
-      "cv": 0,
+      "cv": 0.00042425565140785253,
       "unit": "bytes",
       "samples": [
-        65224704,
-        65224704,
-        65224704,
-        65224704,
-        65224704
+        60497920,
+        60502016,
+        60522496,
+        60538880,
+        60559360
       ]
     }
   },
@@ -115,7 +115,7 @@
       "sum": 21171191
     }
   },
-  "recordedAt": "2026-11-16T17:56:19.419Z",
-  "runId": "run-65f617eb4163a9c8",
-  "integrity": "9e818d8369043008b000e6cc993a97e56cca08082c92c02fd63d7a0a10d1a896"
+  "recordedAt": "2026-12-04T19:26:51.405Z",
+  "runId": "run-a648c0dcfdc36c05",
+  "integrity": "b9ed39b6ff9996e9baac2fc4c37949643789a98604f5a1cc6ce9733fb89d8e22"
 }

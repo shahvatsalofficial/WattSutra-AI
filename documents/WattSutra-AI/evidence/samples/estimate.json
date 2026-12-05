@@ -1,17 +1,17 @@
 {
   "schema": "wattsutra.estimate.v1",
-  "toolVersion": "0.2.1",
-  "sourceHash": "a116044a5f22232f8b3e4f88d97010eb486707b054974eb43e5cdee92042b1a5",
+  "toolVersion": "0.2.2",
+  "sourceHash": "d489375effebe8192fbdb0964bbd8f3f0c50b6d28e50e3d64be0bb94871bd585",
   "method": "explicit-inputs-only",
   "estimated": {
     "energyKWh": {
-      "value": 4.329000000000001e-9,
+      "value": 6.1266111111111095e-9,
       "kind": "modeled",
       "formula": "user-supplied averagePowerW × observed wall-hours / 1000",
       "boundary": "declared power scope; may not equal process energy"
     },
     "operationalGCO2e": {
-      "value": 0.0000016450200000000005,
+      "value": 0.0000023281122222222215,
       "kind": "modeled",
       "formula": "energyKWh × user-provided carbonIntensityGPerKWh"
     },

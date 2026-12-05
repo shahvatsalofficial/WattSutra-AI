@@ -1,18 +1,18 @@
 {
   "schema": "wattsutra.comparison.v1",
-  "toolVersion": "0.2.1",
+  "toolVersion": "0.2.2",
   "baseline": {
-    "runId": "run-65f617eb4163a9c8",
+    "runId": "run-a648c0dcfdc36c05",
     "variant": "trial",
-    "hash": "9e818d8369043008b000e6cc993a97e56cca08082c92c02fd63d7a0a10d1a896",
-    "meanMs": 1.09772,
+    "hash": "b9ed39b6ff9996e9baac2fc4c37949643789a98604f5a1cc6ce9733fb89d8e22",
+    "meanMs": 3.5302599999999997,
     "samples": 5
   },
   "candidate": {
-    "runId": "run-65b023e0d3066e3d",
+    "runId": "run-7fcea1c2947867dc",
     "variant": "sieve",
-    "hash": "a116044a5f22232f8b3e4f88d97010eb486707b054974eb43e5cdee92042b1a5",
-    "meanMs": 0.23976000000000003,
+    "hash": "d489375effebe8192fbdb0964bbd8f3f0c50b6d28e50e3d64be0bb94871bd585",
+    "meanMs": 0.33931999999999995,
     "samples": 5
   },
   "sameWorkload": true,
@@ -21,12 +21,12 @@
     "matched": true,
     "mismatchedFields": []
   },
-  "latencyRatio": 4.578411745078411,
-  "latencyRatioMedian": 5.330777096114519,
-  "latencyChangePercent": -78.15836461028313,
+  "latencyRatio": 10.403925498054933,
+  "latencyRatioMedian": 15.65142323845077,
+  "latencyChangePercent": -90.38824335884608,
   "latencyRatioInterval95": {
-    "low": 2.2423655913978493,
-    "high": 8.4847409510291,
+    "low": 4.137799161115224,
+    "high": 23.064395706952872,
     "resamples": 2000,
     "seed": 359031,
     "method": "percentile bootstrap of median(baseline)/median(candidate); medians resist outliers such as GC pauses"

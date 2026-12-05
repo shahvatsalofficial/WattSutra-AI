@@ -1,6 +1,6 @@
 {
   "name": "wattsutra",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Honest performance and resource evidence CLI plus 20 portable agent skills. Offline, deterministic benchmarks that never present CPU time as energy; MD/HTML/JSON reports and a self-audit.",
   "type": "module",
   "bin": {

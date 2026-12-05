@@ -1,7 +1,7 @@
 {
   "schema": "wattsutra.scenarios/v1",
-  "toolVersion": "0.2.1",
-  "recordedAt": "2026-11-25T19:52:48.590Z",
+  "toolVersion": "0.2.2",
+  "recordedAt": "2026-12-04T19:27:17.622Z",
   "environment": {
     "node": "v24.15.0",
     "platform": "win32"
@@ -9,8 +9,8 @@
   "scenarios": {
     "s1": [
       "$ wattsutra compare --baseline main.json --candidate branch.json",
-      "baseline  1.087 ms   candidate 0.240 ms",
-      "ratio     4.53x  (95% interval 3.75 to 5.87)",
+      "baseline  2.219 ms   candidate 0.220 ms",
+      "ratio     10.11x  (95% interval 8.85 to 11.59)",
       "latency gate: PASS",
       "energy gate:  NOT_RUN",
       "carbon gate:  NOT_RUN",
@@ -21,8 +21,8 @@
     "s2": [
       "# simulated: a candidate whose result differs by one prime",
       "$ wattsutra compare --baseline main.json --candidate wrong.json",
-      "baseline  1.087 ms   candidate 0.240 ms",
-      "ratio     4.53x  (95% interval 3.75 to 5.87)",
+      "baseline  2.219 ms   candidate 0.220 ms",
+      "ratio     10.11x  (95% interval 8.85 to 11.59)",
       "latency gate: FAIL",
       "energy gate:  NOT_RUN",
       "carbon gate:  NOT_RUN",
@@ -33,8 +33,8 @@
     "s3": [
       "# simulated: candidate recorded on a different machine",
       "$ wattsutra compare --baseline main.json --candidate runner.json",
-      "baseline  1.087 ms   candidate 0.240 ms",
-      "ratio     4.53x  (95% interval 3.75 to 5.87)",
+      "baseline  2.219 ms   candidate 0.220 ms",
+      "ratio     10.11x  (95% interval 8.85 to 11.59)",
       "latency gate: REVIEW_REQUIRED",
       "energy gate:  NOT_RUN",
       "carbon gate:  NOT_RUN",
@@ -62,8 +62,8 @@
       "",
       "# your assumptions (illustrative values)",
       "$ wattsutra estimate --run branch.json --assumptions model.json",
-      "energyKWh:        4.329e-9  (modeled)",
-      "operationalGCO2e: 1.645e-6  (modeled)",
+      "energyKWh:        3.963e-9  (modeled)",
+      "operationalGCO2e: 1.506e-6  (modeled)",
       "unknown: cost: rate not supplied"
     ],
     "s6": [
