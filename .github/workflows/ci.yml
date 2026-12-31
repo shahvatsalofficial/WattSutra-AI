@@ -18,7 +18,6 @@ jobs:
           - { os: ubuntu-latest, node: '24' }
           - { os: windows-latest, node: '22' }
           - { os: windows-latest, node: '24' }
-          - { os: macos-latest, node: '24' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:

@@ -85,7 +85,7 @@ The interval is a seeded percentile bootstrap of median(baseline)/median(candida
 
 ## Proof, not promises
 
-- **Tests:** [observed results](documents/WattSutra-AI/test-results.md), machine-written by `npm run test:report`. Windows hosts without symlink privilege skip 2 symlink tests; Linux and macOS CI run them.
+- **Tests:** [observed results](documents/WattSutra-AI/test-results.md), machine-written by `npm run test:report`. Windows hosts without symlink privilege skip 2 symlink tests; Linux CI runs them. macOS is not tested in CI.
 - **Self-audit:** 18 checks run live on every CI job and upload the report as an artifact. [Method and limits](documents/WattSutra-AI/07-independent-audit.md).
 - **Tamper tests:** edited reports fail; so do forged reports with a recomputed hash, because every statistic is recomputed from the raw samples and any energy/carbon/cost value is refused.
 - **Honest scope:** the audit is a self-audit by the tool. It is reproducible evidence, not a third-party certificate.

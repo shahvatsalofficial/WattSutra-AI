@@ -37,7 +37,7 @@ Private GitHub advisory: <https://github.com/shahvatsalofficial/WattSutra-AI/sec
 
 | Workflow | What it checks | When |
 | --- | --- | --- |
-| CI | Tests, audit, docs and skills freshness on Ubuntu, Windows, macOS | push, pull request |
+| CI | Tests, audit, docs and skills freshness on Ubuntu and Windows | push, pull request |
 | Quality | Workflow lint, syntax, coverage floors, generated files, packed-package install | push, pull request |
 | CodeQL | Static security analysis of JavaScript and workflows | push, pull request, weekly |
 | Secret scan | gitleaks over full history | push, pull request, weekly |

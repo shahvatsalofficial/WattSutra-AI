@@ -6,14 +6,14 @@
   "pass": 97,
   "fail": 0,
   "skipped": 2,
-  "durationMs": 15829,
+  "durationMs": 17022,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "61b3fd8"
+    "commit": "83035b6"
   },
-  "skippedReason": "Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
+  "skippedReason": "Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux CI.",
   "cases": [
     {
       "name": "doctor works without api key",
