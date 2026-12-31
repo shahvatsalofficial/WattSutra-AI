@@ -6,9 +6,9 @@ Command: `node --test tests/*.test.mjs`
 | --- | --- | --- | --- | --- |
 | 99 | 97 | 0 | 2 | 0 |
 
-Environment: Node v24.15.0, win32/x64, commit `61b3fd8`.
+Environment: Node v24.15.0, win32/x64, commit `83035b6`.
 
-Skips: Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.
+Skips: Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux CI.
 
 Regenerate with `npm run test:report`. This file is machine-written from the real run; it is not edited by hand.
 

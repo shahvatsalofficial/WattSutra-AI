@@ -73,7 +73,7 @@ With the fabricated fixture inputs (65 W, 380 gCO2e/kWh, 0.002 USD/job) the tool
 
 ## Test evidence
 
-[Observed test results](test-results.md) are machine-written by running the real suite. The count, pass, fail and skip numbers there are produced by `scripts/test-report.mjs`, not typed by hand. CI runs the suite on Ubuntu (Node 22, 24), Windows (22, 24) and macOS (24); see the Actions tab for the live status.
+[Observed test results](test-results.md) are machine-written by running the real suite. The count, pass, fail and skip numbers there are produced by `scripts/test-report.mjs`, not typed by hand. CI runs the suite on Ubuntu (Node 22, 24), Windows (22, 24); macOS is not tested; see the Actions tab for the live status.
 
 ## What this audit cannot show (open limits)
 

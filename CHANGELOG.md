@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Removed** macOS from the CI matrix. The CLI is tested on Ubuntu and Windows only.
 - **Changed** the packed-package smoke test unpacks the tarball and runs it instead of installing it, so no package is installed outside a lockfile.
 - **Changed** the publish step logs verbosely to show why npm refuses a trusted-publishing release.
 

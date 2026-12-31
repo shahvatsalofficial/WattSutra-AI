@@ -26,7 +26,7 @@ const result = {
   total: cases.length, pass: count('pass'), fail: count('fail'), skipped: count('skipped'),
   durationMs,
   environment: { node: process.version, platform: process.platform, arch: os.arch(), commit: git.status === 0 ? git.stdout.trim() : 'uncommitted' },
-  skippedReason: 'Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.',
+  skippedReason: 'Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux CI.',
   cases
 };
 fs.mkdirSync(outDir, { recursive: true });
