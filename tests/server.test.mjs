@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {startServer} from '../packages/server/index.mjs';
-const token='0123456789abcdefghijklmnopqrstuvw';
+const token='0123456789abcdefghijklmnopqrstuvw'; // gitleaks:allow made-up test value, not a credential
 const get=(port,path,secret)=>fetch(`http://127.0.0.1:${port}${path}`,{headers:secret?{Authorization:`Bearer ${secret}`}:{}});
 test('server rejects missing token',async()=>await assert.rejects(startServer({dir:'.',token:'short',port:0})));
 test('server refuses invalid port',async()=>await assert.rejects(startServer({dir:'.',token,port:-1})));
